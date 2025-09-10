@@ -1,0 +1,9 @@
+# compiled output
+/node_modules
+/dist
+
+# dotenv environment variable files
+.env
+
+# lock files
+package-lock.json
