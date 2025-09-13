@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { logger } from '../config/logger';
 
 export async function geocodeAddress(
   address: string
@@ -21,7 +22,7 @@ export async function geocodeAddress(
       latitude: parseFloat(location.lat),
     };
   } catch (error) {
-    console.error('Geocoding error:', error);
+    logger.error('Geocoding error:', error);
     return null;
   }
 }
