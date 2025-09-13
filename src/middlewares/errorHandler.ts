@@ -2,7 +2,6 @@ import { Request, Response, NextFunction } from 'express';
 import { logger } from '../config/logger';
 import i18next from '../config/i18n';
 import { ValidationError } from 'joi';
-import mongoose from 'mongoose';
 
 export interface AppError extends Error {
   statusCode?: number;
@@ -13,9 +12,10 @@ export const errorHandler = (
   err: AppError,
   req: Request,
   res: Response,
-  next: NextFunction
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _next: NextFunction
 ) => {
-  let error = { ...err };
+  const error = { ...err };
   error.message = err.message;
 
   logger.error('Error occurred', {
