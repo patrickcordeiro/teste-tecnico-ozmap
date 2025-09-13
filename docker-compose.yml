@@ -1,0 +1,10 @@
+services:
+  mongo:
+    container_name: mongo_dev
+    image: mongo:8.0
+    ports:
+      - '28017:27017'
+    expose:
+      - '27017'
+volumes:
+  mongo:
